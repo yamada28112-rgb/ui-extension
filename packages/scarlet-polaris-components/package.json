@@ -1,0 +1,20 @@
+{
+  "name": "@shopify/scarlet-polaris-components",
+  "version": "0.0.0",
+  "main": "dist/index.js",
+  "license": "MIT",
+  "scripts": {
+    "dev": "yarn tsc --watch",
+    "build": "tsc"
+  },
+  "dependencies": {
+    "@shopify/polaris": "^4.3.0",
+    "react": "^16.9.0",
+    "react-dom": "^16.9.0"
+  },
+  "private": true,
+  "publishConfig": {
+    "access": "restricted",
+    "@shopify:registry": "https://packages.shopify.io/shopify/node/npm/"
+  }
+}
