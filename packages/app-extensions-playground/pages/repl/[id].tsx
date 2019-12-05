@@ -7,11 +7,10 @@ import {highlight, languages} from 'prismjs';
 import 'prismjs/components/prism-json';
 import 'prismjs/components/prism-lisp';
 import React, {useEffect, useState, useReducer, useMemo} from 'react';
-import Editor from 'react-simple-code-editor';
-import Snippets from '../../actions/repl/lisp-snippets';
+import Snippets from '../../actions/repl/snippets';
 import ReplActions from '../../actions/repl/actions';
 import reducer from '../../actions/repl/reducer';
-import styled from 'styled-components';
+import MiniEditor from '../../components/MiniEditor';
 
 export default function Repl() {
   const [replState, dispatch] = useReducer(reducer, {
@@ -81,6 +80,7 @@ export default function Repl() {
             <Form onSubmit={() => {}}>
               <Card.Section title="Code">
                 <MiniEditor
+                  id="lisp-code"
                   code={replState.pendingCode}
                   highlightCode={newCode => highlight(newCode, languages.lisp, 'lisp')}
                   onChange={code => dispatch(ReplActions.updatePendingCode(code))}
@@ -88,6 +88,7 @@ export default function Repl() {
               </Card.Section>
               <Card.Section title="State">
                 <MiniEditor
+                  id="lisp-state"
                   code={replState.pendingState}
                   highlightCode={newState => highlight(newState, languages.json, 'json')}
                   onChange={state => dispatch(ReplActions.updatePendingState(state))}
@@ -102,56 +103,5 @@ export default function Repl() {
         </Layout.Section>
       </Layout>
     </>
-  );
-}
-
-let MiniEditorCounter = 0;
-
-interface MiniEditorProps {
-  code: string;
-  highlightCode: (code: string) => string;
-  onChange: (newCode: string) => void;
-}
-
-const MiniEditorContainer = styled.div`
-  border: 0.1rem solid #c4cdd5;
-  border-radius: 3px;
-  box-shadow: inset 0 1px 0 0 rgba(99, 115, 129, 0.05);
-  padding: 0.5rem 1.2rem;
-
-  &.MiniEditor--isFocused {
-    box-shadow: inset 0 1px 0 0 rgba(99, 115, 129, 0.05), 0 0 0 0.2rem #5c6ac4;
-  }
-`;
-
-function MiniEditor({code, highlightCode, onChange}: MiniEditorProps) {
-  const id = `MiniEditor-${MiniEditorCounter++}`;
-  const [isFocused, setIsFocused] = useState(false);
-  let className = '';
-
-  if (isFocused) {
-    className += 'MiniEditor--isFocused';
-  }
-
-  useEffect(() => {
-    const textarea = document.getElementById(id);
-    if (textarea) {
-      textarea.onblur = () => setIsFocused(false);
-      textarea.onfocus = () => setIsFocused(true);
-    }
-  });
-
-  return (
-    <MiniEditorContainer className={className}>
-      <Editor
-        highlight={highlightCode}
-        onValueChange={newCode => onChange(newCode)}
-        style={{
-          fontFamily: 'FMono-Regular,Consolas,Liberation Mono,Menlo,Courier,monospace',
-        }}
-        textareaId={id}
-        value={code}
-      />
-    </MiniEditorContainer>
   );
 }
