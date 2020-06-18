@@ -15,11 +15,11 @@ describe('worker', () => {
     expect(applyMock).toBeCalledWith(self, builtIns);
   });
 
-  it('calls apply sandbox with extraBlacklist when load is called', () => {
-    const extraBlacklist = {XMLHttpRequest: false, foo: true};
+  it('calls apply sandbox with extraDenylist when load is called', () => {
+    const extraDenylist = {XMLHttpRequest: false, foo: true};
 
-    load('', extraBlacklist);
+    load('', extraDenylist);
 
-    expect(applyMock).toBeCalledWith(self, {...builtIns, ...extraBlacklist});
+    expect(applyMock).toBeCalledWith(self, {...builtIns, ...extraDenylist});
   });
 });

@@ -1,8 +1,8 @@
-export interface Blacklist {
+export interface Denylist {
   [key: string]: boolean | Function;
 }
 
-export const builtIns: Blacklist = {
+export const builtIns: Denylist = {
   // Browser
   AbortController: true,
   AbortSignal: true,
@@ -144,15 +144,15 @@ export const builtIns: Blacklist = {
   importScripts: true,
 };
 
-function clobber(object: Object, blacklist: Blacklist) {
+function clobber(object: Object, denylist: Denylist) {
   let target = object;
   do {
     Object.getOwnPropertyNames(target)
-      .filter(key => blacklist[key])
-      .forEach(key => {
+      .filter((key) => denylist[key])
+      .forEach((key) => {
         try {
           Object.defineProperty(target, key, {
-            value: blacklist[key] === true ? undefined : blacklist[key],
+            value: denylist[key] === true ? undefined : denylist[key],
             configurable: false,
             enumerable: false,
             writable: false,
@@ -163,6 +163,6 @@ function clobber(object: Object, blacklist: Blacklist) {
   } while (target !== Object.prototype);
 }
 
-export const apply = (workerGlobalScope: Object, blacklist: Blacklist = builtIns) => {
-  clobber(workerGlobalScope, blacklist);
+export const apply = (workerGlobalScope: Object, denylist: Denylist = builtIns) => {
+  clobber(workerGlobalScope, denylist);
 };

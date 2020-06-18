@@ -2,7 +2,7 @@ import {ExtensionPoint, ExtensionApi, ExtensionPointCallback, ShopifyApi} from '
 import {WorkerCreator} from '@shopify/react-web-worker';
 import {createRemoteRoot, RemoteChannel, retain} from '@shopify/remote-ui-core';
 
-import {apply as applySandbox, Blacklist, builtIns} from './sandbox';
+import {apply as applySandbox, Denylist, builtIns} from './sandbox';
 
 const {importScripts, Function: _Function} = self as any;
 
@@ -21,8 +21,8 @@ Reflect.defineProperty(self, 'shopify', {
   writable: false,
 });
 
-export function load(script: string, extraBlacklist?: Blacklist) {
-  applySandbox(self, {...builtIns, ...extraBlacklist});
+export function load(script: string, extraDenylist?: Denylist) {
+  applySandbox(self, {...builtIns, ...extraDenylist});
   try {
     new URL(script);
   } catch (_) {

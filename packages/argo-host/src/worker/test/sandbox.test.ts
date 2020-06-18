@@ -1,21 +1,21 @@
 import {apply as applySandbox} from '../sandbox';
 
 describe('sandbox', () => {
-  it('applies blacklist to target object', () => {
+  it('applies denylist to target object', () => {
     const target = {
       foo: jest.fn(),
       bar: jest.fn(),
     };
-    const blacklist = {
+    const denylist = {
       foo: true,
     };
-    applySandbox(target, blacklist);
+    applySandbox(target, denylist);
 
     expect(target.foo).toBeUndefined();
     expect(target.bar).toBe(target.bar);
   });
 
-  it('applies builtIns blacklist to target object', () => {
+  it('applies builtIns denylist to target object', () => {
     const target = {
       XMLHttpRequest: jest.fn(),
       importScripts: jest.fn(),
@@ -23,7 +23,7 @@ describe('sandbox', () => {
     };
     applySandbox(target);
 
-    Object.keys(target).forEach(key => {
+    Object.keys(target).forEach((key) => {
       expect(target[key]).toBeUndefined();
     });
   });
