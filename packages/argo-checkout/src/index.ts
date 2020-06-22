@@ -42,5 +42,5 @@ export type {
 } from './components';
 export type Components = typeof import('./components');
 
-export {extend, renderReact, useExtensionInput} from './api';
+export {extend} from './extend';
 export type {ShopifyGlobal} from './globals';
