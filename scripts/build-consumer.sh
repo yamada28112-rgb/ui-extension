@@ -5,9 +5,9 @@
 usage="
 Usage: $(basename "$0") <target_project> [<package_name>]
 
-Build Argo Admin packages into a project
+Build Argo packages into a project
 
- <target_project>  Target project i.e. \`argo-admin\`
+ <target_project>  Target project relative to Shopify root \`src/github.com/shopify\`, i.e. \`web\` or \`checkout-web\`
  <package_name>    Space separated package names
                    default: ${AVAILABLE_PACKAGES[@]}
 
@@ -29,74 +29,4 @@ while [[ $# > 0 ]]; do
   shift
 done
 
-echo "💃 ${BOLD}Running build-consumer...${NORMAL}"
-
-validate_project '`dev build-consumer PROJECT_DIRECTORY`'
-validate_package "$packageName"
-
-for package in "${packages[@]}"; do
-  packageDir="$ROOT/packages/$package"
-  targetDir=$(resolve "$ROOT/../$projectDirectory/node_modules/@shopify/$package")
-  packageFile="shopify-$package-latest.tgz"
-
-  echo "Processing ${CYAN}$package${NONE}:"
-
-  if [[ -d $packageDir ]]; then
-    debug $debug "cd $packageDir"
-
-    cd $packageDir
-
-    packCmd="yarn pack --filename $packageFile"
-
-    if [[ $debug = 0 ]]; then
-      buildCmd+=" > /dev/null"
-      packCmd+=" > /dev/null"
-    fi
-
-    echo "${DIM}[1/3]${NORMAL} 🏗  Building package..."
-    debug $debug "$buildCmd"
-    eval $buildCmd
-
-    if [[ $? != 0 ]]; then
-      err "Build failed. Please ensure there are no errors in the package."
-      exit 1
-    fi
-
-    echo "${DIM}[2/3]${NORMAL} 📦 Packing for transport..."
-    debug $debug "$packCmd"
-    eval $packCmd
-  fi
-
-  if [[ -d "$targetDir" ]]; then
-    debug $debug "rm -rf $targetDir"
-
-    rm -rf $targetDir
-  fi
-
-  if [[ ! -d "$targetDir" ]]; then
-    debug $debug "mkdir $targetDir"
-
-    mkdir -p $targetDir
-  fi
-
-  if [[ -d "$targetDir" && -f "$packageFile" ]]; then
-    echo "${DIM}[3/3]${NORMAL} 💿 Installing to node_modules..."
-    debug $debug "tar xzf $packageFile --strip-components=1 -C $targetDir$targetDir"
-
-    tar xzf $packageFile --strip-components=1 -C $targetDir
-    rm -rf "$targetDir/src"
-  fi
-
-  if [[ -f "$packageFile" ]]; then
-    debug $debug "rm $packageFile"
-
-    rm $packageFile
-  fi
-
-  echo "💪 Done."
-
-done
-
-echo "💃 ${GREEN}Build copied to ${BOLD}$projectDirectory${NORMAL}.${NONE} Run the project to see your changes from Argo."
-
-exit 0
+build_consumer
