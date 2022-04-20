@@ -15,16 +15,6 @@ const checkout = {
   shopifyDevAssets: '../shopify-dev/app/assets/images/api/checkout-extensions',
 };
 
-const postPurchase = {
-  inputRoot: './packages/post-purchase-ui-extensions',
-  packages: {
-    JS: './packages/post-purchase-ui-extensions',
-    React: './packages/post-purchase-ui-extensions-react',
-  },
-  outputRoot: '../shopify-dev/content/api/checkout-extensions',
-  shopifyDevUrl: '/api/checkout-extensions',
-  shopifyDevAssets: '../shopify-dev/app/assets/images/api/checkout-extensions',
-};
 
 const componentsPageContent = (url: string, title = 'Checkout') => ({
   title: `Components for ${title} extensions`,
@@ -48,20 +38,3 @@ components(checkout, componentsPageContent(checkout.shopifyDevUrl), {
   generateReadmes: true,
 });
 gettingStarted(checkout);
-
-// Post-purchase docs
-extensionPoints(postPurchase, {
-  title: 'Post-purchase',
-  visibility: 'visible',
-});
-components(
-  postPurchase,
-  componentsPageContent(postPurchase.shopifyDevUrl, 'Post-purchase'),
-  {
-    subcomponentMap: {ChoiceList: ['Choice'], FormLayout: ['FormLayoutGroup']},
-    componentsToSkip: ['FormLayoutGroup', 'ListItem', 'Choice'],
-    generateReadmes: true,
-    visibility: 'visible',
-  },
-);
-gettingStarted(postPurchase, {title: 'Post-purchase', visibility: 'visible'});
