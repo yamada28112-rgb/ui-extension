@@ -1,11 +1,5 @@
 import {createRemoteComponent} from '@remote-ui/core';
-import type {
-  MaybeConditionalStyle,
-  MaybeShorthandProperty,
-  Spacing,
-} from '../shared-components';
-
-type Background = 'transparent' | 'color1' | 'color2' | 'color3';
+import {Background, SpacingProps} from 'components/shared';
 
 export interface PageBlockProps {
   /**
@@ -26,7 +20,7 @@ export interface PageBlockProps {
    *
    * - [`base`, `none`, `loose`, `tight`] means blockStart padding is `base`, inlineEnd padding is `none`, blockEnd padding is `loose` and  blockStart padding is `tight`
    */
-  padding?: MaybeConditionalStyle<MaybeShorthandProperty<Spacing>>;
+  padding?: SpacingProps['padding'];
 }
 
 export const PageBlock = createRemoteComponent<'PageBlock', PageBlockProps>(
