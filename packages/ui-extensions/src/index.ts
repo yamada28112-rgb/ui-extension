@@ -1,7 +1,3 @@
-export type {
-  BaseBannerProps,
-  BaseButtonProps,
-  BaseHeadingProps,
-  BaseBlockStackProps,
-  BaseInlineStackProps,
-} from './types';
+export * from './api';
+export * from './components';
+export * from './extension';
