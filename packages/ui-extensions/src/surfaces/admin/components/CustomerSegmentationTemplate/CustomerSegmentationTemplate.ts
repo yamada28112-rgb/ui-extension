@@ -54,7 +54,7 @@ export interface CustomerSegmentationTemplateProps {
   /* Icon identifier for the template. This property is ignored for non-1P Segmentation templates as we fallback to the app icon */
   icon?: CustomerSegmentTemplateIcon;
   /* DEPRECATED - Code snippet to render in the template with syntax highlighting. */
-  templateQuery: string;
+  templateQuery?: string;
   /* Code snippet to render in the template with syntax highlighting. */
   query: string;
   /* DEPRECATED - Code snippet to insert in the segment editor. If missing, `templateQuery` will be used. */
