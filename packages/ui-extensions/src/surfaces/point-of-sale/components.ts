@@ -19,7 +19,13 @@ export type {IconProps} from './components/Icon/Icon';
 export {Image} from './components/Image/Image';
 export type {ImageProps} from './components/Image/Image';
 export {List} from './components/List/List';
-export type {ListProps} from './components/List/List';
+export type {
+  ListProps,
+  ListRow,
+  ListRowLeftSide,
+  ListRowRightSide,
+  ListRowSubtitle,
+} from './components/List/List';
 export {Navigator} from './components/Navigator/Navigator';
 export type {NavigatorProps} from './components/Navigator/Navigator';
 export {NumberField} from './components/NumberField/NumberField';
