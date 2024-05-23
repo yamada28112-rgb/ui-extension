@@ -10,7 +10,6 @@ const PostPurchaseActionItem = () => {
 
   return (
     <ActionItem
-      title='My App'
       onPress={() => api.action.presentModal()}
       enabled
     />
