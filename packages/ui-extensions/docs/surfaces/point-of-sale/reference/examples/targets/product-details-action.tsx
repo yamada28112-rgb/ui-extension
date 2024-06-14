@@ -15,7 +15,7 @@ const Modal = () => {
     <Navigator>
       <Screen name="ProductDetails" title="Product Details">
         <ScrollView>
-          <Text>{`Product ID: ${api.product.id}`}/Text>
+          <Text>{`Product ID: ${api.product.id}`}</Text>
         </ScrollView>
       </Screen>
     </Navigator>
