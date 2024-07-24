@@ -21,6 +21,10 @@ const data: ReferenceEntityTemplateSchema = {
       name: ExtensionTargetType.PosPurchasePostActionMenuItemRender,
       url: '/docs/api/pos-ui-extensions/targets/pos-purchase-post-action-menu-item-render',
     },
+    {
+      name: ExtensionTargetType.PosPurchasePostBlockRender,
+      url: '/docs/api/pos-ui-extensions/targets/pos-purchase-post-block-render',
+    },
   ],
   type: 'Target',
 };
