@@ -1,16 +1,20 @@
-/** VERSION: 0.45.0 **/
+/** VERSION: 0.47.2 **/
 /* eslint-disable import/extensions */
 
 /* eslint-disable @typescript-eslint/no-namespace */
 /* eslint-disable @typescript-eslint/member-ordering */
 
+// eslint-disable-next-line @typescript-eslint/triple-slash-reference, spaced-comment
+/// <reference lib="DOM" />
+// eslint-disable-next-line @typescript-eslint/triple-slash-reference, spaced-comment
+/// <reference lib="WebWorker" />
 import type {ComponentChild, TableHeaderProps$1} from './shared.d.ts';
 
 export interface TableProps
   extends Required<
     Pick<
       TableProps$1,
-      'loading' | 'paginate' | 'hasPreviousPage' | 'hasNextPage'
+      'loading' | 'paginate' | 'hasPreviousPage' | 'hasNextPage' | 'variant'
     >
   > {
   variant: Extract<TableProps$1['variant'], 'list' | 'auto'>;
@@ -23,7 +27,7 @@ export interface ReactProps
   filters?: ComponentChild;
 }
 
-export interface TableHeaderProps {
+export interface TableHeaderProps extends Pick<TableHeaderProps$1, 'listSlot'> {
   listSlot: Extract<
     TableHeaderProps$1['listSlot'],
     'primary' | 'secondary' | 'labeled' | 'kicker' | 'inline'
@@ -136,7 +140,7 @@ declare global {
 declare module 'preact' {
   namespace createElement.JSX {
     interface IntrinsicElements {
-      [tagName]: HTMLAttributes<HTMLElement> & ReactProps;
+      [tagName]: HTMLAttributes<HTMLElement> & Omit<ReactProps, 'filters'>;
     }
   }
 }
