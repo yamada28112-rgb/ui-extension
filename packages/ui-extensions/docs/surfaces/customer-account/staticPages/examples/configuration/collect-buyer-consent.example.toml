@@ -1,0 +1,7 @@
+# ...
+
+[extensions.capabilities.collect_buyer_consent]
+customer_privacy = true
+
+# ...
+
