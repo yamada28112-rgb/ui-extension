@@ -15,6 +15,11 @@ const shared = {
   related: [
     {
       type: 'component',
+      name: 'Switch',
+      url: '/docs/api/admin-extensions/components/forms/switch',
+    },
+    {
+      type: 'component',
       name: 'Select',
       url: '/docs/api/admin-extensions/components/forms/select',
     },
