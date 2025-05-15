@@ -6,6 +6,13 @@ const data: SharedReferenceEntityTemplateSchema = {
     'Progress displays a progress bar in determinate or indeterminate state.',
   category: 'Polaris web components',
   subCategory: 'Feedback',
+  related: [
+    {
+      name: 'Spinner',
+      url: 'spinner',
+      type: 'Component',
+    },
+  ],
 };
 
 export default data;
