@@ -6,13 +6,7 @@ const data: SharedReferenceEntityTemplateSchema = {
     'Displays icons representing payment methods. Use to visually communicate available or saved payment options clearly',
   category: 'Polaris web components',
   subCategory: 'Media',
-  related: [
-    {
-      name: 'Icon',
-      url: 'icon',
-      type: 'Component',
-    },
-  ],
+  related: [],
 };
 
 export default data;
