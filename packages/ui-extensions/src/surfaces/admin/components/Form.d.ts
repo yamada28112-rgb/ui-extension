@@ -5,7 +5,47 @@
 
 // eslint-disable-next-line @typescript-eslint/triple-slash-reference, spaced-comment
 /// <reference lib="DOM" />
-import type {ComponentChild} from './shared.d.ts';
+import type {ExtendableEvent, FormProps$1, ComponentChild} from './shared.d.ts';
+
+export type CallbackEvent<
+  TTagName extends keyof HTMLElementTagNameMap,
+  TEvent extends Event = Event,
+> = TEvent & {
+  currentTarget: HTMLElementTagNameMap[TTagName];
+};
+export type CallbackEventListener<
+  TTagName extends keyof HTMLElementTagNameMap,
+  TEvent extends Event = Event,
+> =
+  | (EventListener & {
+      (event: CallbackEvent<TTagName, TEvent>): void;
+    })
+  | null;
+export interface CallbackExtendableEvent<
+  TTagName extends keyof HTMLElementTagNameMap,
+> extends CallbackEvent<TTagName>,
+    Pick<ExtendableEvent, 'waitUntil'> {}
+export type CallbackExtendableEventListener<
+  TTagName extends keyof HTMLElementTagNameMap,
+> =
+  | (EventListener & {
+      (event: CallbackExtendableEvent<TTagName>): void;
+    })
+  | null;
+
+export interface FormProps extends Pick<FormProps$1, 'id'> {}
+
+declare const tagName = 's-form';
+export interface FormJSXProps extends Partial<FormProps> {
+  /**
+   * A callback that is run when the form is submitted.
+   */
+  onSubmit?: ((event: CallbackExtendableEvent<typeof tagName>) => void) | null;
+  /**
+   * A callback that is run when the form is reset.
+   */
+  onReset?: ((event: CallbackEvent<typeof tagName>) => void) | null;
+}
 
 export type Styles = string;
 export type RenderImpl = Omit<ShadowRootInit, 'mode'> & {
@@ -67,25 +107,15 @@ declare abstract class PreactCustomElement extends BaseClass {
   click({sourceEvent}?: ClickOptions): void;
 }
 
-export type CallbackEvent<
-  TTagName extends keyof HTMLElementTagNameMap,
-  TEvent extends Event = Event,
-> = TEvent & {
-  currentTarget: HTMLElementTagNameMap[TTagName];
-};
-export type CallbackEventListener<
-  TTagName extends keyof HTMLElementTagNameMap,
-  TEvent extends Event = Event,
-> =
-  | (EventListener & {
-      (event: CallbackEvent<TTagName, TEvent>): void;
-    })
-  | null;
-
-export interface FormProps {}
 declare class Form extends PreactCustomElement implements FormProps {
   constructor();
-  accessor onsubmit: ((event: ExtendableEvent) => void) | null;
+  /**
+   * A callback that is run when the form is submitted.
+   */
+  accessor onsubmit: CallbackExtendableEventListener<typeof tagName> | null;
+  /**
+   * A callback that is run when the form is reset.
+   */
   accessor onreset: CallbackEventListener<typeof tagName> | null;
 }
 declare global {
@@ -101,22 +131,6 @@ declare module 'preact' {
       };
     }
   }
-}
-
-declare const tagName = 's-form';
-export interface ExtendableEvent extends CallbackEvent<typeof tagName> {
-  waitUntil(f: Promise<unknown>): void;
-}
-export interface FormJSXProps extends Partial<FormProps> {
-  id?: string;
-  /**
-   * A callback that is run when the form is submitted.
-   */
-  onSubmit?: ((event: ExtendableEvent) => void) | null;
-  /**
-   * A callback that is run when the form is reset.
-   */
-  onReset?: ((event: CallbackEvent<typeof tagName>) => void) | null;
 }
 
 export {Form};
