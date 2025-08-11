@@ -37,7 +37,7 @@ export interface QRCodeElementEvents {
      */
     error?: ((event: CallbackEventListener<typeof tagName>) => void) | null;
 }
-export interface QRCodelement extends QRCodeElementProps, Omit<QRCodeEvents, 'onError'>, Omit<HTMLElement, 'id' | 'onerror'> {
+export interface QRCodelement extends QRCodeElementProps, Omit<HTMLElement, 'id' | 'onerror'> {
     onerror: QRCodeEvents['onError'];
 }
 export interface QRCodeProps extends QRCodeElementProps, QRCodeEvents {

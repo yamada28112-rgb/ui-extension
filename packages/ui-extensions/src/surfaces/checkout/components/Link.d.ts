@@ -42,10 +42,12 @@ export interface LinkElementEvents {
     /**
      * Callback when the link is activated.
      * This will be called before navigating to the location specified by `href`.
+     *
+     * @see https://developer.mozilla.org/en-US/docs/Web/API/Element/click_event
      */
     click?: ((event: CallbackEventListener<typeof tagName>) => void) | null;
 }
-export interface LinkElement extends LinkElementProps, Omit<LinkEvents, 'onClick'>, Omit<HTMLElement, 'id' | 'lang' | 'onclick'> {
+export interface LinkElement extends LinkElementProps, Omit<HTMLElement, 'id' | 'lang' | 'onclick'> {
     onclick: LinkEvents['onClick'];
 }
 export interface LinkProps extends LinkElementProps, LinkEvents {
