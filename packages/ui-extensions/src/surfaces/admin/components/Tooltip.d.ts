@@ -100,8 +100,11 @@ declare const overlayActivator: unique symbol;
 
 declare class PreactOverlayElement extends PreactCustomElement {
   constructor(renderImpl: RenderImpl);
+  /** @private */
   [overlayHidden]: boolean;
+  /** @private */
   [overlayActivator]: HTMLElement | null | undefined;
+  /** @private */
   [overlayCommand](command: InteractionProps['command']): void;
 }
 
