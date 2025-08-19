@@ -17,7 +17,7 @@ export interface MenuProps
   /**
    * @implementation only accepts `s-button` and `s-section`
    */
-  chilren?: ComponentChild;
+  children?: ComponentChild;
 }
 
 export type Styles = string;
