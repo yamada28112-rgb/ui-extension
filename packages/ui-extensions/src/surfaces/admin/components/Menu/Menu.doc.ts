@@ -13,7 +13,6 @@ const data: ReferenceEntityTemplateSchema = {
     },
   ],
   defaultExample: {
-    image: 'link-default.png',
     codeblock: {
       title: 'Code',
       tabs: [
