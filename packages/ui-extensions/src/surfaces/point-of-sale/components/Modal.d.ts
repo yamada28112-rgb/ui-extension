@@ -41,16 +41,6 @@ export interface CallbackEvent<T extends keyof HTMLElementTagNameMap> {
   eventPhase: number;
   target: HTMLElementTagNameMap[T] | null;
 }
-export interface CallbackToggleEvent<
-  TTagName extends keyof HTMLElementTagNameMap,
-> extends CallbackEvent<TTagName> {
-  newState?: 'open' | 'closed';
-  oldState?: 'open' | 'closed';
-  detail: {
-    newState: 'open' | 'closed';
-    oldState: 'open' | 'closed';
-  };
-}
 
 declare const tagName = 's-modal';
 export interface ModalJSXProps extends Pick<ModalProps, 'id' | 'heading'> {
@@ -58,7 +48,6 @@ export interface ModalJSXProps extends Pick<ModalProps, 'id' | 'heading'> {
   secondaryActions?: ComponentChild;
   onHide?: (event: CallbackEvent<typeof tagName>) => void | null;
   onShow?: (event: CallbackEvent<typeof tagName>) => void | null;
-  onToggle?: (event: CallbackToggleEvent<typeof tagName>) => void | null;
   children?: ReactNode;
 }
 declare global {
