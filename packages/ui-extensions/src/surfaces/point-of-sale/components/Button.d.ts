@@ -40,23 +40,31 @@ declare const tagName = 's-button';
 export interface ButtonJSXProps
   extends Pick<
     ButtonProps,
-    | 'accessibilityLabel'
-    | 'disabled'
-    | 'command'
-    | 'commandFor'
-    | 'loading'
-    | 'tone'
-    | 'variant'
-    | 'id'
+    'disabled' | 'command' | 'commandFor' | 'loading' | 'tone' | 'variant'
   > {
+  /**
+   * Sets the action the `commandFor` should take when this clickable is activated.
+   *
+   * See the documentation of particular components for the actions they support.
+   *
+   * - `--auto`: a default action for the target component.
+   * - `--show`: shows the target component.
+   * - `--hide`: hides the target component.
+   * - `--toggle`: toggles the target component.
+   *
+   * @default '--auto'
+   *
+   * @see https://developer.mozilla.org/en-US/docs/Web/HTML/Element/button#command
+   */
+  command?: Extract<
+    ButtonProps['command'],
+    '--auto' | '--hide' | '--show' | '--toggle'
+  >;
   tone?: Extract<
     ButtonProps['tone'],
-    'auto' | 'critical' | 'warning' | 'caution'
+    'auto' | 'critical' | 'neutral' | 'warning' | 'caution'
   >;
   variant?: Extract<ButtonProps['variant'], 'primary' | 'secondary'>;
-  /**
-   * test
-   */
   onClick?: (event: CallbackEvent<typeof tagName>) => void;
   children?: ComponentChildren;
 }
