@@ -7,13 +7,15 @@ export default async () => {
 
 function Extension() {
   async function handleReplacePaymentMethod() {
-    const activity = await intents.invoke({
-      action: 'open',
-      type: 'shopify/SubscriptionContract',
-      value:
-        'gid://shopify/SubscriptionContract/123',
-      data: {field: 'paymentMethod'},
-    });
+    const activity = await shopify.intents.invoke(
+      {
+        action: 'open',
+        type: 'shopify/SubscriptionContract',
+        value:
+          'gid://shopify/SubscriptionContract/123',
+        data: {field: 'paymentMethod'},
+      },
+    );
 
     const response = await activity.complete;
 
